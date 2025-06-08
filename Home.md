@@ -1,8 +1,4 @@
----
-title: "AcademicGPT Guidelines"
-description: "Regulation-driven GPT assistant policy for SeoulTech"
-sidebar: true
----
+
 
 # AcademicGPT Guidelines  ![AcademicGPT Logo](https://img.shields.io/badge/AcademicGPT–Wiki-blue)
 
