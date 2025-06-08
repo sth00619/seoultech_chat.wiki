@@ -1,3 +1,9 @@
+---
+title: "AcademicGPT Guidelines"
+description: "Regulation-driven GPT assistant policy for SeoulTech"
+sidebar: true
+---
+
 # AcademicGPT Guidelines  ![AcademicGPT Logo](https://img.shields.io/badge/AcademicGPT–Wiki-blue)
 
 > A policy-driven GPT for SeoulTech academic & administrative support
@@ -97,3 +103,35 @@ If you cannot find any clause covering the question:
 **Full Text of [Document] Clause [No.] ([Title])**
 
 Clause text…  
+
+- [Home](Home)
+- [AcademicGPT Guidelines](AcademicGPT-Guidelines)
+- [Other Policies](Other-Policies)
+
+const fs = require('fs');
+const md = fs.readFileSync('AcademicGPT-Guidelines.md', 'utf8');
+fs.writeFileSync('.github/WIKI/AcademicGPT-Guidelines.md', md);
+console.log('Wiki page updated.');
+
+
+name: Update Wiki
+on:
+  push:
+    paths:
+      - 'AcademicGPT-Guidelines.md'
+      - 'scripts/**'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Generate Wiki Page
+        run: node scripts/generate-wiki.js
+      - name: Commit & Push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add .github/WIKI/AcademicGPT-Guidelines.md
+          git commit -m "Auto-update Wiki"
+          git push
+
